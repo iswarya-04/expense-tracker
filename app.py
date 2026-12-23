@@ -21,6 +21,7 @@ def home():
         return redirect("/")
 
     total = sum(item["amount"] for item in expenses)
+    count = len(expenses)
 
     items = "".join(
         f"<li>{item['name']} - Rs. {item['amount']}</li>"
@@ -45,6 +46,7 @@ def home():
         </form>
 
         <h2>My Expenses</h2>
+        <p>Total Number of Expenses: {count}</p>
         <ul>{items}</ul>
 
         <h2>Total Expense: Rs. {total:.2f}</h2>
